@@ -1,0 +1,17 @@
+# One (1) entire Postgres server, dedicated exclusively to saying hello to Dillen.
+# Is this overkill? Yes. Is it ACID compliant? Also yes.
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dillen
+      POSTGRES_PASSWORD: hallo
+      POSTGRES_DB: hallo_dillen
+    ports:
+      - "5433:5432"
+    volumes:
+      - hellos:/var/lib/postgresql/data
+
+volumes:
+  hellos:
