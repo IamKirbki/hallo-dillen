@@ -1,0 +1,10 @@
+build:
+  hallo-dillen:
+    type: docker
+    context: .
+    dockerfile: Dockerfile.brainpod
+    args:
+      - "--cache-from"
+      - "type=gha,scope=hallo-dillen"
+      - "--cache-to"
+      - "type=gha,mode=max,scope=hallo-dillen"
