@@ -2,7 +2,7 @@ build:
   hallo-dillen:
     type: docker
     context: .
-    dockerfile: Dockerfile
+    dockerfile: Dockerfile.brainpod
     args:
       - "--cache-from"
       - "type=gha,scope=hallo-dillen"
